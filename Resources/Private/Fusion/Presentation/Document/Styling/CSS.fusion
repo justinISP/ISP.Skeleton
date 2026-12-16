@@ -391,6 +391,63 @@ prototype(ISP.Skeleton:Presentation.CSS) < prototype(Neos.Neos:ContentComponent)
         }
 
         /*---------------------------------------
+        RESPONSIVE COLUMN SLIDER   
+        -----------------------------------------*/
+
+        @media all and (max-width: 640px) {
+
+            /* Slick bringt eigene Struktur mit, Flex und Wrap
+               wuerden die Breitenberechnung stoeren. */
+            [data-mobile-slider].slick-initialized {
+                display: block;
+            }
+
+            /* Gleich hohe Slides statt springender Hoehe beim Wischen. */
+            [data-mobile-slider] .slick-track {
+                display: flex;
+            }
+
+            [data-mobile-slider] .slick-slide {
+                height: auto;
+            }
+
+            [data-mobile-slider] .slick-dots {
+                position: static;
+                display: flex;
+                justify-content: center;
+                gap: 0.5rem;
+                margin: 1.25rem 0 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            [data-mobile-slider] .slick-dots li {
+                width: auto;
+                height: auto;
+                margin: 0;
+            }
+
+            [data-mobile-slider] .slick-dots button {
+                width: 0.625rem;
+                height: 0.625rem;
+                padding: 0;
+                font-size: 0;
+                background: #d7dade;
+                border: 0;
+                border-radius: 50%;
+                cursor: pointer;
+            }
+
+            [data-mobile-slider] .slick-dots button::before {
+                content: none;
+            }
+
+            [data-mobile-slider] .slick-dots .slick-active button {
+                background: var(--primary-color);
+            }
+        }
+
+        /*---------------------------------------
         RESPONSIVE STYLES
         -----------------------------------------*/
         @media screen and (min-width: 1600px) {

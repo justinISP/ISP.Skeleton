@@ -1,0 +1,34 @@
+# Responsives Verhalten mehrspaltiger Inhalte.
+# Ohne gesetzten Wert (z. B. bestehende Nodes nach einem Update) wird nichts
+# gerendert, die Spalten stapeln sich wie bisher.
+'ISP.Skeleton:Mixin.MobileLayout':
+  abstract: true
+  ui:
+    inspector:
+      groups:
+        mobile:
+          label: 'Mobil'
+          position: 100
+  properties:
+    mobileLayout:
+      type: string
+      defaultValue: 'stack'
+      ui:
+        label: 'Darstellung mobil'
+        reloadIfChanged: true
+        inspector:
+          group: 'mobile'
+          editor: 'Neos.Neos/Inspector/Editors/SelectBoxEditor'
+          editorOptions:
+            allowEmpty: false
+            values:
+              'stack':
+                label: 'Stapeln'
+              'slider':
+                label: 'Slider'
+              'peek':
+                label: 'Slider mit Anschnitt'
+
+'Neos.NodeTypes.ColumnLayouts:Column':
+  superTypes:
+    'ISP.Skeleton:Mixin.MobileLayout': true

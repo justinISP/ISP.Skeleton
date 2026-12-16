@@ -52,6 +52,9 @@ prototype(ISP.Skeleton:Document.OnePage) < prototype(Neos.Fusion:Component) {
         <script type="text/javascript"  @children="attributes.src">
             <Neos.Fusion:ResourceUri package="ISP.Skeleton" path="JavaScript/slider.js" />
         </script>
+        <script type="text/javascript"  @children="attributes.src">
+            <Neos.Fusion:ResourceUri package="ISP.Skeleton" path="JavaScript/mobile-slider.js" />
+        </script>
     `
 
     renderer = Neos.Neos:Page {

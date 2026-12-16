@@ -1,0 +1,5 @@
+# Nur 'slider' und 'peek' erzeugen das Attribut. Leer oder 'stack' -> kein
+# Attribut, das Markup bleibt exakt wie vor der Einfuehrung der Option.
+prototype(Neos.NodeTypes.ColumnLayouts:MultiColumn) {
+    attributes.data-mobile-slider = ${q(node).property('mobileLayout') == 'slider' || q(node).property('mobileLayout') == 'peek' ? q(node).property('mobileLayout') : null}
+}

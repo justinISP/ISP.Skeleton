@@ -55,6 +55,9 @@ prototype(ISP.Skeleton:Document.AbstractPage) < prototype(Neos.Fusion:Component)
             <Neos.Fusion:ResourceUri package="ISP.Skeleton" path="JavaScript/slider.js" />
         </script>
         <script type="text/javascript"  @children="attributes.src">
+            <Neos.Fusion:ResourceUri package="ISP.Skeleton" path="JavaScript/mobile-slider.js" />
+        </script>
+        <script type="text/javascript"  @children="attributes.src">
             <Neos.Fusion:ResourceUri package="ISP.Skeleton" path="JavaScript/menu.js" />
         </script>
         <script type="text/javascript"  @children="attributes.src">
